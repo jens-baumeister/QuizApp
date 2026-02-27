@@ -3,3 +3,19 @@
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
+
+body {
+    background-color: #FEFAEF !important;
+    min-height: 100vh;
+}
+
+main {
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+}
+
