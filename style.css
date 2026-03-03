@@ -19,3 +19,12 @@ main {
     padding: 2rem;
 }
 
+.card {
+    width: 30rem
+}
+
+.question-footer {
+    display: flex;
+    justify-content: space-between;
+
+}
