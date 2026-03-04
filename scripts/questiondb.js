@@ -1,6 +1,6 @@
 const questions = [
    {
-      "question":"Welcher Planet ist der Sonne am nächsten",
+      "question":"Welcher Planet ist der Sonne am nächsten?",
       "answer_1":"Merkur",
       "answer_2":"Venus",
       "answer_3":"Erde",
