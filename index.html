@@ -17,7 +17,7 @@
         </script>
 </head>
 
-<body>
+<body onload="init()">
     <header>
         <nav class="navbar bg-body-tertiary">
             <div class="container-fluid">
@@ -58,7 +58,7 @@
 
                 <div class="question-footer">
                     <span>
-                        <b>1</b> von <b>5</b> Fragen
+                        <b>1</b> von <b id="all-questions"></b> Fragen
                     </span>
 
                     <button type="button" class="btn btn-primary">Nächste Frage</button>
