@@ -30,3 +30,13 @@ main {
     align-items: center;
     padding-top: 12px;
 }
+
+.answer-card:hover {
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.answer-card:focus {
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.1);
+}
