@@ -15,25 +15,35 @@ function showQuestion() {
   document.getElementById("answer_4").innerHTML = question["answer_4"];
 }
 
-function answer(choice){
-    let question = questions[currentQuestion]
-    let selectedAnswerNumber = choice.slice(-1);
+function answer(choice) {
+  let question = questions[currentQuestion];
+  let selectedAnswerNumber = choice.slice(-1);
 
-    let idOfRightAnswer = `answer_${question['right_answer']}`;
-    
-    if (selectedAnswerNumber == question['right_answer']) {
-        document.getElementById(choice).parentNode.classList.add('bg-success')       
-    }
-    else {
-        document.getElementById(choice).parentNode.classList.add('bg-danger')
-        document.getElementById(idOfRightAnswer).parentNode.classList.add('bg-success')
-        
-    };
+  let idOfRightAnswer = `answer_${question["right_answer"]}`;
 
-    document.getElementById('next-button').disabled = false
+  if (selectedAnswerNumber == question["right_answer"]) {
+    document.getElementById(choice).parentNode.classList.add("bg-success");
+  } else {
+    document.getElementById(choice).parentNode.classList.add("bg-danger");
+    document
+      .getElementById(idOfRightAnswer)
+      .parentNode.classList.add("bg-success");
+  }
+
+  document.getElementById("next-button").disabled = false;
 }
 
 function nextQuestion() {
   currentQuestion++;
+  resetAnswerButton();
   showQuestion();
+
+  document.getElementById("next-button").disabled = true;
+}
+
+function resetAnswerButton() {
+  for (let i = 1; i <= 4; i++) {
+    const element = document.getElementById(`answer_${i}`).parentNode;
+    element.classList.remove("bg-danger", "bg-success");
+  }
 }
