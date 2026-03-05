@@ -2,6 +2,7 @@ let currentQuestion = 0;
 
 function init() {
   document.getElementById("all-questions").innerHTML = questions.length;
+
   showQuestion();
 }
 
@@ -38,6 +39,7 @@ function nextQuestion() {
   resetAnswerButton();
   showQuestion();
 
+  document.getElementById("current-question").innerHTML = currentQuestion +1
   document.getElementById("next-button").disabled = true;
 }
 
