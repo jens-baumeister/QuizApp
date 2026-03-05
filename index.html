@@ -63,6 +63,11 @@
 
                     <button onclick="nextQuestion()" type="button" class="btn btn-primary" id="next-button" disabled>Nächste Frage</button>
                 </section>
+                <dialog id="endofgame">
+                    <h5>Das Quiz ist zu Ende</h5>
+                    <button onclick="endDialog('again')" id="again-button" type="button" class="btn btn-primary">Nochmal</button>
+                    <button onclick="endDialog('quit')" id="end-button" type="button" class="btn btn-primary">Beenden</button>
+                </dialog>
 
             </div>
         </div>
