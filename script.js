@@ -17,18 +17,23 @@ function showQuestion() {
 
 function answer(choice){
     let question = questions[currentQuestion]
-    // console.log('Selected answer is', choice);
     let selectedAnswerNumber = choice.slice(-1);
-    // console.log('selectedAnswerNumber is', selectedAnswerNumber)
-    // console.log('Current right Answer is', question['right_answer']);
+
+    let idOfRightAnswer = `answer_${question['right_answer']}`;
     
     if (selectedAnswerNumber == question['right_answer']) {
-        console.log('Die Antwort ist KORREKT!!!');
         document.getElementById(choice).parentNode.classList.add('bg-success')       
     }
     else {
-        console.log('Die Antwort ist FALSCH!!!');
         document.getElementById(choice).parentNode.classList.add('bg-danger')
+        document.getElementById(idOfRightAnswer).parentNode.classList.add('bg-success')
         
     };
+
+    document.getElementById('next-button').disabled = false
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  showQuestion();
 }
