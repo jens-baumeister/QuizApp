@@ -26,11 +26,6 @@ main {
     align-items: center;
 }
 
-.endofgame-buttons {
-    flex-direction: row;
-    justify-content: space-around;
-}
-
 .quiz-card {
     width: 30rem
 }
