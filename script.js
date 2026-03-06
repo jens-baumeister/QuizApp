@@ -9,7 +9,8 @@ function init() {
 function showQuestion() {
 
   if (currentQuestion >= questions.length){
-    openDialog();
+    document.getElementById('endofgame').style = '';
+    document.getElementById('game-card').style = 'display: none';
   }
   else {
   let question = questions[currentQuestion];
@@ -56,18 +57,10 @@ function resetAnswerButton() {
   };
 };
 
-function openDialog() {
-
-    document.getElementById('endofgame').showModal();
-}
-
-function endDialog(dialogChoice) {
-  if (dialogChoice == 'again'){
-    document.getElementById('endofgame').close();
+function endDialog() {
+  
+  document.getElementById('endofgame').style = 'display: none';
+  document.getElementById('game-card').style = '';
     currentQuestion = 0;
-    init();
-  }
-  else {
-    document.getElementById('endofgame').close();
-  }
+    init();  
 };

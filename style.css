@@ -19,9 +19,16 @@ main {
     padding: 2rem;
 }
 
-dialog {
-    position: fixed;
-    margin: auto;
+#endofgame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.endofgame-buttons {
+    flex-direction: row;
+    justify-content: space-around;
 }
 
 .quiz-card {
