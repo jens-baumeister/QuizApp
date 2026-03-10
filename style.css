@@ -26,14 +26,26 @@ main {
     align-items: center;
 }
 
+.card {
+    border-radius: 10px !important;
+}
+
 .quiz-card {
-    width: 30rem
+    display: flex;
+    width: 75%;
+    background-color: #26345d !important;
 }
 
 .quiz-card img {
-    height: 240px;
-    width: 300px;
+    height: 80px;
+    width: 80px;
+    margin-top: 20px;
+    margin-left: 40px;
+    padding-top: 20px;
     object-position: center;
+    object-fit: cover;
+    background-color: white;
+    border-radius: 100%;
 }
 
 .question-footer {
