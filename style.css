@@ -32,6 +32,7 @@ main {
 
 .col-md-4 {
     height: 460px;
+    width: 160px !important;
     background-color: #26345d !important;
 }
 
