@@ -26,19 +26,24 @@ main {
     align-items: center;
 }
 
-.card {
-    border-radius: 10px !important;
+.card-title {
+    height: 80px;
+}
+
+.col-md-4 {
+    height: 460px;
+    background-color: #26345d !important;
 }
 
 .quiz-card {
     display: flex;
-    width: 75%;
-    background-color: #26345d !important;
+    height: 460px !important;
+    width: 680px;
 }
 
 .quiz-card img {
-    height: 80px;
-    width: 80px;
+    height: 60px;
+    width: 60px;
     margin-top: 20px;
     margin-left: 40px;
     padding-top: 20px;
@@ -48,12 +53,17 @@ main {
     border-radius: 100%;
 }
 
+
 .question-footer {
     border-top: 1px solid rgba(0, 0, 0, 0.4);
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-top: 12px;
+}
+
+.answer-card {
+    font-size: 16px;
 }
 
 .answer-card:hover {
