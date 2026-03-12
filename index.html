@@ -37,9 +37,13 @@
                     <div class="card-body" id="endofgame" style="display: none;">
                         <h5>Das Quiz ist zu Ende!</h5>
                         <div>
+                            <img class="width-100" src="./assets/tropy.png" alt="">
+                        </div>
+                        <div>Du hast <b></b>Fragen von <b></b>Fragen richtig beantwortet
+                        </div>
+                        <div>
                             <button onclick="endDialog()" id="again-button" type="button"
                                 class="btn btn-primary">Nochmal</button>
-
                         </div>
                     </div>
                     <div class="card-body" id="game-card">
@@ -82,56 +86,7 @@
             </div>
         </div>
 
-        <!-- <div class="card quiz-card">
-            <div>
-                <img src="" class="card-img-top" alt="QuizApp Logo">
-                <h2 style="margin-left: 20px; color: white;">QuizApp</h2>
-            </div>
-            <div class="card-body" id="endofgame" style="display: none;">
-                <h5>Das Quiz ist zu Ende</h5>
-                <div>
-                    <button onclick="endDialog()" id="again-button" type="button"
-                        class="btn btn-primary">Nochmal</button>
 
-                </div>
-            </div>
-            <div class="card-body" id="game-card">
-                <h5 class="card-title" id="questiontext">Frage</h5>
-
-                <div class="card answer-card mb-2" onclick="answer('answer_1')">
-                    <div class="card-body" id="answer_1">
-                        Antwort
-                    </div>
-                </div>
-
-                <div class="card answer-card mb-2" onclick="answer('answer_2')">
-                    <div class="card-body" id="answer_2">
-                        Antwort
-                    </div>
-                </div>
-
-                <div class="card answer-card mb-2" onclick="answer('answer_3')">
-                    <div class="card-body" id="answer_3">
-                        Antwort
-                    </div>
-                </div>
-
-                <div class="card answer-card mb-2" onclick="answer('answer_4')">
-                    <div class="card-body" id="answer_4">
-                        Antwort
-                    </div>
-                </div>
-
-                <section class="question-footer">
-                    <span>
-                        <b id="current-question"></b> von <b id="all-questions"></b> Fragen
-                    </span>
-
-                    <button onclick="nextQuestion()" type="button" class="btn btn-primary" id="next-button"
-                        disabled>Nächste Frage</button>
-                </section>
-            </div>
-        </div> -->
     </main>
 
 </body>
