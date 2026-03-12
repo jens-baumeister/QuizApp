@@ -43,6 +43,7 @@ main {
     display: flex;
     height: 460px !important;
     width: 680px;
+    filter: drop-shadow(10px 10px 3px rgba(0, 0, 0, 0.4));
 }
 
 .quiz-card img {
