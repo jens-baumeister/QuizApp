@@ -20,14 +20,17 @@ main {
 }
 
 #endofgame {
+    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
 }
 
 .card-title {
     height: 80px;
+    display: flex;
+    align-items: center;
 }
 
 .col-md-4 {
