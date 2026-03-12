@@ -4,25 +4,23 @@ function init() {
   document.getElementById("all-questions").innerHTML = questions.length;
 
   showQuestion();
-};
+}
 
 function showQuestion() {
+  if (currentQuestion >= questions.length) {
+    document.getElementById("endofgame").style = "";
+    document.getElementById("game-card").style = "display: none";
+  } else {
+    let question = questions[currentQuestion];
 
-  if (currentQuestion >= questions.length){
-    document.getElementById('endofgame').style = '';
-    document.getElementById('game-card').style = 'display: none';
+    document.getElementById("current-question").innerHTML = currentQuestion + 1;
+    document.getElementById("questiontext").innerHTML = question["question"];
+    document.getElementById("answer_1").innerHTML = question["answer_1"];
+    document.getElementById("answer_2").innerHTML = question["answer_2"];
+    document.getElementById("answer_3").innerHTML = question["answer_3"];
+    document.getElementById("answer_4").innerHTML = question["answer_4"];
   }
-  else {
-  let question = questions[currentQuestion];
-
-  document.getElementById("current-question").innerHTML = currentQuestion +1;
-  document.getElementById("questiontext").innerHTML = question["question"];
-  document.getElementById("answer_1").innerHTML = question["answer_1"];
-  document.getElementById("answer_2").innerHTML = question["answer_2"];
-  document.getElementById("answer_3").innerHTML = question["answer_3"];
-  document.getElementById("answer_4").innerHTML = question["answer_4"];
-  }
-};
+}
 
 function answer(choice) {
   let question = questions[currentQuestion];
@@ -40,7 +38,7 @@ function answer(choice) {
   }
 
   document.getElementById("next-button").disabled = false;
-};
+}
 
 function nextQuestion() {
   currentQuestion++;
@@ -48,19 +46,18 @@ function nextQuestion() {
   showQuestion();
 
   document.getElementById("next-button").disabled = true;
-};
+}
 
 function resetAnswerButton() {
   for (let i = 1; i <= 4; i++) {
     const element = document.getElementById(`answer_${i}`).parentNode;
     element.classList.remove("bg-danger", "bg-success");
-  };
-};
+  }
+}
 
 function endDialog() {
-  
-  document.getElementById('endofgame').style = 'display: none';
-  document.getElementById('game-card').style = '';
-    currentQuestion = 0;
-    init();  
-};
+  document.getElementById("endofgame").style = "display: none";
+  document.getElementById("game-card").style = "";
+  currentQuestion = 0;
+  init();
+}
