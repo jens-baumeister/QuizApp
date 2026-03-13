@@ -122,7 +122,7 @@ const questions = [
    {
       "question":"Was beschreibt den Placebo-Effekt?",
       "answer_1":"Eine Nebenwirkung von Medikamenten",
-      "answer_2":"Wirkung ohne pharmakologisch wirksamen Stoff",
+      "answer_2":"Eine Wirkung ohne pharmakologisch wirksamen Stoff",
       "answer_3":"Eine allergische Reaktion",
       "answer_4":"Eine Gedächtnisstörung",
       "right_answer":2
@@ -138,7 +138,7 @@ const questions = [
    {
       "question":"Was ist kognitive Dissonanz?",
       "answer_1":"Ein Zustand geistiger Entspannung",
-      "answer_2":"Widerspruch zwischen Überzeugung und Verhalten",
+      "answer_2":"Ein Widerspruch zwischen Überzeugung und Verhalten",
       "answer_3":"Ein neurologischer Reflex",
       "answer_4":"Eine Schlafstörung",
       "right_answer":2
