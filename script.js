@@ -122,6 +122,6 @@ function showEndScreen() {
 function restartQuiz() {
   document.getElementById("endofgame").style = "display: none";
   document.getElementById("game-card").style = "";
-  currentQuestion = 0;
+  gameState.currentQuestion = 0;
   init();
 }
