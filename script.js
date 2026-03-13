@@ -1,14 +1,14 @@
 const gameState = {
   currentQuestion: 0,
-  correctAnswers: 0
+  correctAnswers: 0,
 };
 
 // let currentQuestion = 0;
 
 // let rightQuestions = 0;
 
-let AUDIO_SUCCESS = new Audio('./assets/sounds/right.mp3')
-let AUDIO_FAIL = new Audio('./assets/sounds/wrong.mp3')
+let AUDIO_SUCCESS = new Audio("./assets/sounds/right.mp3");
+let AUDIO_FAIL = new Audio("./assets/sounds/wrong.mp3");
 
 function init() {
   document.getElementById("all-questions").innerHTML = questions.length;
@@ -18,19 +18,18 @@ function init() {
 
 function showQuestion() {
   if (gameIsOver()) {
-    showEndScreen()    
-  } 
-  else {
-    showNextQuestion()
+    showEndScreen();
+  } else {
+    showNextQuestion();
   }
 }
 
-function checkAnswer(selected, correct){
-  return selected === correct
+function checkAnswer(selected, correct) {
+  return selected === correct;
 }
 
-function updateScore(isCorrect){
-  if (isCorrect){
+function updateScore(isCorrect) {
+  if (isCorrect) {
     gameState.correctAnswers++;
   }
 }
@@ -41,34 +40,33 @@ function answer(choice) {
 
   let isCorrect = checkAnswer(selected, question.right_answer);
 
-  updateScore(isCorrect)
+  updateScore(isCorrect);
 
   if (isCorrect) {
-    rightAnswer(choice)
-    
+    rightAnswer(choice);
   } else {
-    wrongAnswer(choice, question.right_answer);
+    wrongAnswer(choice, question);
   }
-  
+
   document.getElementById("next-button").disabled = false;
 }
 
 function selectedAnswer(selectedAnswerNumber, question) {
-  return +selectedAnswerNumber === question.right_answer
+  return +selectedAnswerNumber === question.right_answer;
 }
 
-function rightAnswer(choice){
+function rightAnswer(choice) {
   document.getElementById(choice).parentNode.classList.add("bg-success");
-    AUDIO_SUCCESS.play()
-    gameState.rightQuestions++;
+  AUDIO_SUCCESS.play();
 }
 
-function wrongAnswer(choice, idOfRightAnswer) {
+function wrongAnswer(choice, question) {
+  const idOfRightAnswer = `answer_${question.right_answer}`;
   document.getElementById(choice).parentNode.classList.add("bg-danger");
-    document
-      .getElementById(idOfRightAnswer)
-      .parentNode.classList.add("bg-success");
-      AUDIO_FAIL.play()
+  document
+    .getElementById(idOfRightAnswer)
+    .parentNode.classList.add("bg-success");
+  AUDIO_FAIL.play();
 }
 
 function nextQuestion() {
@@ -87,36 +85,38 @@ function resetAnswerButton() {
 }
 
 function showNextQuestion() {
-  updateProgressBar()
+  updateProgressBar();
 
-    let question = questions[gameState.currentQuestion];
+  let question = questions[gameState.currentQuestion];
 
-    document.getElementById("current-question").innerHTML = gameState.currentQuestion + 1;
-    document.getElementById("questiontext").innerHTML = question["question"];
-    document.getElementById("answer_1").innerHTML = question["answer_1"];
-    document.getElementById("answer_2").innerHTML = question["answer_2"];
-    document.getElementById("answer_3").innerHTML = question["answer_3"];
-    document.getElementById("answer_4").innerHTML = question["answer_4"];
+  document.getElementById("current-question").innerHTML =
+    gameState.currentQuestion + 1;
+  document.getElementById("questiontext").innerHTML = question["question"];
+  document.getElementById("answer_1").innerHTML = question["answer_1"];
+  document.getElementById("answer_2").innerHTML = question["answer_2"];
+  document.getElementById("answer_3").innerHTML = question["answer_3"];
+  document.getElementById("answer_4").innerHTML = question["answer_4"];
 }
 
 function updateProgressBar() {
   let percent = (gameState.currentQuestion + 1) / questions.length;
-    percent = Math.round(percent * 100);
-    document.getElementById("progress-bar").innerHTML = `${percent}%`;
-    document.getElementById("progress-bar").style = `width: ${percent}%`;
+  percent = Math.round(percent * 100);
+  document.getElementById("progress-bar").innerHTML = `${percent}%`;
+  document.getElementById("progress-bar").style = `width: ${percent}%`;
 }
 
 function gameIsOver() {
-  return gameState.currentQuestion >= questions.length
+  return gameState.currentQuestion >= questions.length;
 }
 
 function showEndScreen() {
   document.getElementById("endofgame").style = "";
-    document.getElementById("game-card").style = "display: none";
+  document.getElementById("game-card").style = "display: none";
 
-    document.getElementById("amount-of-questions").innerHTML = questions.length;
+  document.getElementById("amount-of-questions").innerHTML = questions.length;
 
-    document.getElementById("correct-questions").innerHTML = rightQuestions;
+  document.getElementById("correct-questions").innerHTML =
+    gameState.correctAnswers;
 }
 
 function restartQuiz() {
