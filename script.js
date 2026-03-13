@@ -12,27 +12,11 @@ function init() {
 }
 
 function showQuestion() {
-  if (currentQuestion >= questions.length) {
-    document.getElementById("endofgame").style = "";
-    document.getElementById("game-card").style = "display: none";
-
-    document.getElementById("amount-of-questions").innerHTML = questions.length;
-
-    document.getElementById("correct-questions").innerHTML = rightQuestions;
-  } else {
-    let percent = (currentQuestion + 1) / questions.length;
-    percent = Math.round(percent * 100);
-    document.getElementById("progress-bar").innerHTML = `${percent}%`;
-    document.getElementById("progress-bar").style = `width: ${percent}%`;
-
-    let question = questions[currentQuestion];
-
-    document.getElementById("current-question").innerHTML = currentQuestion + 1;
-    document.getElementById("questiontext").innerHTML = question["question"];
-    document.getElementById("answer_1").innerHTML = question["answer_1"];
-    document.getElementById("answer_2").innerHTML = question["answer_2"];
-    document.getElementById("answer_3").innerHTML = question["answer_3"];
-    document.getElementById("answer_4").innerHTML = question["answer_4"];
+  if (gameIsOver()) {
+    showEndScreen()    
+  } 
+  else {
+    showNextQuestion()
   }
 }
 
@@ -70,6 +54,39 @@ function resetAnswerButton() {
     const element = document.getElementById(`answer_${i}`).parentNode;
     element.classList.remove("bg-danger", "bg-success");
   }
+}
+
+function showNextQuestion() {
+  updateProgressBar()
+
+    let question = questions[currentQuestion];
+
+    document.getElementById("current-question").innerHTML = currentQuestion + 1;
+    document.getElementById("questiontext").innerHTML = question["question"];
+    document.getElementById("answer_1").innerHTML = question["answer_1"];
+    document.getElementById("answer_2").innerHTML = question["answer_2"];
+    document.getElementById("answer_3").innerHTML = question["answer_3"];
+    document.getElementById("answer_4").innerHTML = question["answer_4"];
+}
+
+function updateProgressBar() {
+  let percent = (currentQuestion + 1) / questions.length;
+    percent = Math.round(percent * 100);
+    document.getElementById("progress-bar").innerHTML = `${percent}%`;
+    document.getElementById("progress-bar").style = `width: ${percent}%`;
+}
+
+function gameIsOver() {
+  return currentQuestion >= questions.length
+}
+
+function showEndScreen() {
+  document.getElementById("endofgame").style = "";
+    document.getElementById("game-card").style = "display: none";
+
+    document.getElementById("amount-of-questions").innerHTML = questions.length;
+
+    document.getElementById("correct-questions").innerHTML = rightQuestions;
 }
 
 function restartQuiz() {
