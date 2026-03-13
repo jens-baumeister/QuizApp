@@ -44,12 +44,11 @@ main {
     background-color: #26345d !important;
 }
 
-
-
 .quiz-card {
     display: flex;
     height: 460px !important;
-    width: 680px;
+    /* width: 680px; */
+    width: 100%;
     filter: drop-shadow(10px 10px 3px rgba(0, 0, 0, 0.4));
 }
 
@@ -59,7 +58,7 @@ main {
     margin-top: 20px;
     margin-left: 50px;
     padding-top: 20px;
-    object-position: center;
+    object-position: right;
     object-fit: cover;
     background-color: white;
     border-radius: 100%;
