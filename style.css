@@ -68,9 +68,22 @@ main {
 .question-footer {
     border-top: 1px solid rgba(0, 0, 0, 0.4);
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
     padding-top: 12px;
+}
+
+.footer-text {
+    width: 100%;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.progress {
+    min-width: 100%;
 }
 
 .answer-card {
