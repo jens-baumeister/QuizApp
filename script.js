@@ -22,23 +22,36 @@ function showQuestion() {
 
 function answer(choice) {
   let question = questions[currentQuestion];
-  let selectedAnswerNumber = choice.slice(-1);
+  let selectedAnswerNumber = choice.split("_")[1];
 
   let idOfRightAnswer = `answer_${question["right_answer"]}`;
 
-  if (selectedAnswerNumber == question["right_answer"]) {
-    document.getElementById(choice).parentNode.classList.add("bg-success");
+  if (selectedAnswer(selectedAnswerNumber, question)) {
+    rightAnswer(choice)
+    
+  } else {
+    wrongAnswer(choice, idOfRightAnswer)
+  }
+
+  document.getElementById("next-button").disabled = false;
+}
+
+function selectedAnswer(selectedAnswerNumber, question) {
+  return +selectedAnswerNumber === question.right_answer
+}
+
+function rightAnswer(choice){
+  document.getElementById(choice).parentNode.classList.add("bg-success");
     AUDIO_SUCCESS.play()
     rightQuestions++;
-  } else {
-    document.getElementById(choice).parentNode.classList.add("bg-danger");
+}
+
+function wrongAnswer(choice, idOfRightAnswer) {
+  document.getElementById(choice).parentNode.classList.add("bg-danger");
     document
       .getElementById(idOfRightAnswer)
       .parentNode.classList.add("bg-success");
       AUDIO_FAIL.play()
-  }
-
-  document.getElementById("next-button").disabled = false;
 }
 
 function nextQuestion() {
