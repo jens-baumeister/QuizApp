@@ -1,6 +1,6 @@
 let currentQuestion = 0;
 
-let rightQuestions = 0
+let rightQuestions = 0;
 
 function init() {
   document.getElementById("all-questions").innerHTML = questions.length;
@@ -13,10 +13,15 @@ function showQuestion() {
     document.getElementById("endofgame").style = "";
     document.getElementById("game-card").style = "display: none";
 
-  document.getElementById("amount-of-questions").innerHTML = questions.length;
+    document.getElementById("amount-of-questions").innerHTML = questions.length;
 
-  document.getElementById('correct-questions').innerHTML = rightQuestions
+    document.getElementById("correct-questions").innerHTML = rightQuestions;
   } else {
+    let percent = (currentQuestion + 1) / questions.length;
+    percent = Math.round(percent * 100);
+    document.getElementById("progress-bar").innerHTML = `${percent}%`;
+    document.getElementById("progress-bar").style = `width: ${percent}%`;
+
     let question = questions[currentQuestion];
 
     document.getElementById("current-question").innerHTML = currentQuestion + 1;
@@ -36,9 +41,8 @@ function answer(choice) {
 
   if (selectedAnswerNumber == question["right_answer"]) {
     document.getElementById(choice).parentNode.classList.add("bg-success");
-    rightQuestions++
-  } 
-  else {
+    rightQuestions++;
+  } else {
     document.getElementById(choice).parentNode.classList.add("bg-danger");
     document
       .getElementById(idOfRightAnswer)
@@ -69,4 +73,3 @@ function endDialog() {
   currentQuestion = 0;
   init();
 }
-
