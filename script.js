@@ -58,7 +58,6 @@ function selectedAnswer(selectedAnswerNumber, question) {
 function rightAnswer(choice) {
   document.getElementById(choice).parentNode.classList.add("bg-success");
   AUDIO_SUCCESS.play();
-  gameState.rightQuestions++;
 }
 
 function wrongAnswer(choice, question) {
@@ -116,7 +115,8 @@ function showEndScreen() {
 
   document.getElementById("amount-of-questions").innerHTML = questions.length;
 
-  document.getElementById("correct-questions").innerHTML = rightQuestions;
+  document.getElementById("correct-questions").innerHTML =
+    gameState.correctAnswers;
 }
 
 function restartQuiz() {
