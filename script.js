@@ -1,5 +1,7 @@
 let currentQuestion = 0;
 
+let rightQuestions = 0
+
 function init() {
   document.getElementById("all-questions").innerHTML = questions.length;
 
@@ -10,6 +12,10 @@ function showQuestion() {
   if (currentQuestion >= questions.length) {
     document.getElementById("endofgame").style = "";
     document.getElementById("game-card").style = "display: none";
+
+  document.getElementById("amount-of-questions").innerHTML = questions.length;
+
+  document.getElementById('correct-questions').innerHTML = rightQuestions
   } else {
     let question = questions[currentQuestion];
 
@@ -30,7 +36,9 @@ function answer(choice) {
 
   if (selectedAnswerNumber == question["right_answer"]) {
     document.getElementById(choice).parentNode.classList.add("bg-success");
-  } else {
+    rightQuestions++
+  } 
+  else {
     document.getElementById(choice).parentNode.classList.add("bg-danger");
     document
       .getElementById(idOfRightAnswer)
@@ -61,3 +69,4 @@ function endDialog() {
   currentQuestion = 0;
   init();
 }
+
