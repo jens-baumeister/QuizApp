@@ -141,5 +141,6 @@ function restartQuiz() {
   document.getElementById("endofgame").style = "display: none";
   document.getElementById("game-card").style = "";
   gameState.currentQuestion = 0;
+  gameState.correctAnswers = 0;
   init();
 }
