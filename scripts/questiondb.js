@@ -96,7 +96,7 @@ const questions = [
       "right_answer":1
    },
    {
-      "question":"Welche Gasart wird beim häufig für Campingkocher verwendet?",
+      "question":"Welche Gasart wird häufig für Campingkocher verwendet?",
       "answer_1":"Sauerstoff",
       "answer_2":"Butan/Propan",
       "answer_3":"Stickstoff",
