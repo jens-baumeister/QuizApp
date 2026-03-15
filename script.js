@@ -21,6 +21,7 @@ function showQuestion() {
     showEndScreen();
   } else {
     showNextQuestion();
+    enableAnswerButtons();
   }
 }
 
@@ -49,6 +50,8 @@ function answer(choice) {
   }
 
   document.getElementById("next-button").disabled = false;
+
+  disableAnswerButtons();
 }
 
 function selectedAnswer(selectedAnswerNumber, question) {
@@ -69,8 +72,23 @@ function wrongAnswer(choice, question) {
   AUDIO_FAIL.play();
 }
 
+function enableAnswerButtons() {
+  const answer = document.querySelectorAll('[id^="answer_btn"]');
+  answer.forEach(answer => {
+    answer.disabled = false;
+  })
+}
+
+function disableAnswerButtons() {
+  const answer = document.querySelectorAll('[id^="answer_btn"]');
+  answer.forEach(answer => {
+    answer.disabled = true;
+  });
+}
+
 function nextQuestion() {
   gameState.currentQuestion++;
+  enableAnswerButtons();
   resetAnswerButton();
   showQuestion();
 
