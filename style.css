@@ -88,6 +88,8 @@ main {
 
 .answer-card {
     font-size: 16px;
+    min-width: 480px !important;
+    text-align: left;
 }
 
 .answer-card:hover {

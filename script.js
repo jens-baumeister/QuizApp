@@ -77,6 +77,7 @@ function disableAnswerButtons() {
 }
 
 function nextQuestion() {
+  gameState.currentQuestion++;
   resetAnswerButton();
   showQuestion();
 
