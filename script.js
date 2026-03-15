@@ -49,6 +49,8 @@ function answer(choice) {
   }
 
   document.getElementById("next-button").disabled = false;
+
+  disableAnswerButtons();
 }
 
 function selectedAnswer(selectedAnswerNumber, question) {
@@ -67,6 +69,11 @@ function wrongAnswer(choice, question) {
     .getElementById(idOfRightAnswer)
     .parentNode.classList.add("bg-success");
   AUDIO_FAIL.play();
+}
+
+function disableAnswerButtons() {
+  const answer = document.querySelectorAll('[id^="answer_"]');
+  answer.style.pointerEvents = "none"
 }
 
 function nextQuestion() {
