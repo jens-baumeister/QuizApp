@@ -74,14 +74,14 @@ function wrongAnswer(choice, question) {
 
 function enableAnswerButtons() {
   const answer = document.querySelectorAll('[id^="answer_btn"]');
-  answer.forEach(answer => {
+  answer.forEach((answer) => {
     answer.disabled = false;
-  })
+  });
 }
 
 function disableAnswerButtons() {
   const answer = document.querySelectorAll('[id^="answer_btn"]');
-  answer.forEach(answer => {
+  answer.forEach((answer) => {
     answer.disabled = true;
   });
 }
