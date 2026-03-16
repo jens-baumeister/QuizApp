@@ -80,7 +80,7 @@ const questions = [
       "right_answer":2
    },
    {
-      "question":"Was ist ein Tarp beim Camping?",
+      "question":"Was ist ein 'Tarp' beim Camping?",
       "answer_1":"Ein Schlafsack",
       "answer_2":"Eine mobile Dusche",
       "answer_3":"Eine Plane als Wetterschutz",
@@ -105,7 +105,7 @@ const questions = [
    },
    {
       "question":"Was sollte man bei Lebensmitteln im Sommer besonders beachten?",
-      "answer_1":"Luftdicht Lagern",
+      "answer_1":"Luftdicht lagern",
       "answer_2":"Vor Sonnenaufgang essen",
       "answer_3":"Kühl lagern",
       "answer_4":"Mit Salz bestreuen",
@@ -153,7 +153,7 @@ const questions = [
    },
    {
       "question":"Was beschreibt der Begriff 'Resilienz'?",
-      "answer_1":"Die fähigkeit, viele Informationen zu speichern",
+      "answer_1":"Die Fähigkeit, viele Informationen zu speichern",
       "answer_2":"Die Widerstandsfähigkeit gegenüber Belanstungen",
       "answer_3":"Eine Form der Hypnose",
       "answer_4":"Eine Persönlichkeitsstörung",
