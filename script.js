@@ -109,7 +109,7 @@ function showNextQuestion() {
 
   document.getElementById("current-question").innerHTML =
     gameState.currentQuestion + 1;
-  document.getElementById("questiontext").innerHTML = question["question".replace("'", '"')];
+  document.getElementById("questiontext").innerHTML = question["question"].replaceAll("'", '"');
   document.getElementById("answer_1").innerHTML = question["answer_1"];
   document.getElementById("answer_2").innerHTML = question["answer_2"];
   document.getElementById("answer_3").innerHTML = question["answer_3"];
